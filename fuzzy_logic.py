@@ -12,39 +12,41 @@ def hitung_fuzzy(umur, bmi, gula, aktivitas):
 
 
     # BMI
-    if bmi <= 25:
+    if bmi < 25:
         skor += 20
-    elif bmi <= 32:
+    elif bmi < 30:
         skor += 50
     else:
         skor += 80
 
 
-    # GULA
-    if gula <= 120:
+    # GULA DARAH
+    if gula < 100:
         skor += 20
-    elif gula <= 180:
+    elif gula < 200:
         skor += 50
     else:
         skor += 80
 
 
-    # AKTIVITAS
+    # AKTIVITAS FISIK
     if aktivitas >= 6:
-        skor -= 20
+        skor += 0
     elif aktivitas >= 2:
-        skor += 10
+        skor += 20
     else:
-        skor += 30
+        skor += 40
 
 
-    z = skor / 4
+    # Normalisasi ke 0–100
+    z = (skor / 280) * 100
 
 
-    if z < 40:
+    # KATEGORI
+    if z < 35:
         kategori = "RENDAH"
 
-    elif z < 70:
+    elif z < 65:
         kategori = "SEDANG"
 
     else:
@@ -52,7 +54,7 @@ def hitung_fuzzy(umur, bmi, gula, aktivitas):
 
 
     interpretasi = (
-        f"Anda memiliki risiko diabetes\n"
+        f"Anda memiliki risiko diabetes "
         f"dalam kategori {kategori}."
     )
 
